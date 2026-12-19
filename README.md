@@ -1,6 +1,8 @@
-# Leo Blogs
+# [Leo Blogs](https://leoandroid.github.io/blogs/)
 
 基于 [Hugo](https://gohugo.io/) 的个人技术博客，源码用 Markdown 编写，推送 `main` 分支后由 GitHub Actions 自动构建并发布到 GitHub Pages。
+
+- 在线地址：<https://leoandroid.github.io/blogs/>
 
 - 主题：[hugo-PaperMod](https://github.com/adityatelange/hugo-PaperMod)（已内置在 `themes/PaperMod`，非 submodule）
 - 站点配置：`config.toml`
