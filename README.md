@@ -36,13 +36,27 @@ hugo version
 
 ## 本地预览
 
+> 必须在**仓库根目录**（含 `config.toml`）下运行；在子目录启动会报 `Unable to locate config file`。
+
 在仓库根目录启动开发服务器，改动实时刷新：
 
 ```bash
 hugo server -D
 ```
 
-默认访问 http://localhost:1313/ ，`-D` 表示同时渲染草稿（`draft = true`）文章。
+由于 `config.toml` 的 `baseURL` 带 `/blogs/` 子路径（线上 Pages 地址需要），本地站点同样挂在该子路径下，访问：
+
+```
+http://localhost:1313/blogs/
+```
+
+若想在本地用根路径访问，启动时临时覆盖 baseURL（不改配置文件，线上仍走 `/blogs/`）：
+
+```bash
+hugo server -D -b http://localhost:1313/
+```
+
+然后打开 http://localhost:1313/ 。`-D` 表示同时渲染草稿（`draft = true`）文章。
 
 ## 新增一篇文章
 
