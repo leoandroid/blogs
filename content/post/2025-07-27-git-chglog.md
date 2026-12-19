@@ -1,6 +1,5 @@
 ---
-show_subscribe: false
-
+date: 2025-07-27
 title: git-chglog 自动生产 CHANGES
 tags:
     - git

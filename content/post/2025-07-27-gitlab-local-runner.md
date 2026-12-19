@@ -1,15 +1,10 @@
 ---
-show_subscribe: false
-
 title: 'Gitlab 部署 runner'
 date: 2025-07-27
-excerpt: 'Gitlab 本地部署 Runner 运行 CI/CD'
 tags:
   - Gitlab
   - Devops
 ---
-
-[[_TOC_]]
 
 ## GitLab Runner 配置
 

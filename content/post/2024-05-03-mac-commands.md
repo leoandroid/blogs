@@ -1,6 +1,5 @@
 ---
-show_subscribe: false	
-
+date: 2024-05-03
 title: Mac 常用的命令
 tags: 
     - Mac

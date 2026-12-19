@@ -1,6 +1,5 @@
 ---
-show_subscribe: false	
-
+date: 2024-05-03
 title: TeXt 文档
 tags:
   - jkeyll

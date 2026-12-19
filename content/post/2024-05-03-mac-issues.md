@@ -1,6 +1,5 @@
 ---
-show_subscribe: false	
-
+date: 2024-05-03
 title: Mac 疑难杂症
 tags: 
     - Mac
