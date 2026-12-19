@@ -94,6 +94,52 @@ tags:
 - 草稿文章默认不发布。确认要上线时，把 front matter 里的 `draft = true` 删掉或改为 `false`。
 - 正文用标准 Markdown；旧文章里内嵌的原生 HTML 已通过 `config.toml` 的 `markup.goldmark.renderer.unsafe = true` 允许渲染。
 
+## Front Matter 字段说明
+
+文章开头 `---` 之间的元信息分两类：**Hugo 内置字段**通用，换主题不用改；**主题私有参数**只对 PaperMod 生效，换主题需对照新主题文档。
+
+### Hugo 内置字段（通用）
+
+| 字段 | 作用 |
+|---|---|
+| `title` | 文章标题 |
+| `date` | 发布日期（`YYYY-MM-DD` 或带时区） |
+| `draft` | `true` 为草稿，默认不发布 |
+| `tags` | 标签列表 |
+| `categories` | 分类列表 |
+| `description` | 摘要描述（SEO / 列表页） |
+| `weight` | 列表排序权重，越小越靠前 |
+| `slug` | 自定义 URL 末尾 |
+| `aliases` | 旧地址跳转别名 |
+| `summary` | 手动指定列表摘要（不填则自动截取正文） |
+| `images` | 封面图路径列表 |
+| `layout` | 指定覆盖主题布局模板 |
+| `publishDate` / `lastmod` | 发布时间 / 最后修改时间 |
+
+### PaperMod 私有参数（换主题需核对）
+
+只在当前主题生效，文章级覆盖站点默认配置：
+
+| 参数 | 作用 |
+|---|---|
+| `ShowToc` | 是否显示目录 |
+| `TocOpen` | 目录默认展开 |
+| `hideSummary` | 列表页隐藏摘要 |
+| `hideMeta` | 隐藏作者/日期等元信息 |
+| `hideFooter` | 隐藏文章页脚 |
+| `ShareButtons` | 是否显示分享按钮 |
+| `ShowReadingTime` | 显示阅读时长 |
+| `ShowPostNavLinks` | 显示上一篇/下一篇 |
+| `ShowCodeCopyButtons` | 代码块复制按钮 |
+| `ShowWordCount` | 显示字数 |
+| `comments` | 开关评论 |
+
+### 换主题注意事项
+
+- 内置字段（上表第一部分）换到任何 Hugo 主题都能直接用。
+- 私有参数（第二部分）新主题可能不识别或改名，不认识的字段会被忽略、不报错但不生效，需按新主题文档对照改写。
+- 旧主题/旧平台残留的私有约定（如旧订阅开关、GitLab 的 `[[_TOC_]]`）在新主题下无效，应清理。
+
 ## 更新与发布
 
 1. 写完文章，本地预览确认无误：
