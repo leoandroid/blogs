@@ -1,60 +1,15 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Mac on Leo Blogs</title><link>https://leoandroid.github.io/blogs/tags/mac/</link><description>Recent content in Mac on Leo Blogs</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><atom:link href="https://leoandroid.github.io/blogs/tags/mac/index.xml" rel="self" type="application/rss+xml"/><item><title>Mac 常用的命令</title><link>https://leoandroid.github.io/blogs/post/2024-05-03-mac-commands/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://leoandroid.github.io/blogs/post/2024-05-03-mac-commands/</guid><description>&lt;h2 id="1-mac系统设置任何来源安装第三方软件">1. Mac系统设置任何来源安装第三方软件&lt;/h2>
-&lt;pre>&lt;code>```shell
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Mac on Leo Blogs</title><link>https://leoandroid.github.io/blogs/tags/mac/</link><description>Recent content in Mac on Leo Blogs</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>Leo</copyright><lastBuildDate>Fri, 03 May 2024 00:00:00 +0000</lastBuildDate><atom:link href="https://leoandroid.github.io/blogs/tags/mac/index.xml" rel="self" type="application/rss+xml"/><item><title>Mac 常用的命令</title><link>https://leoandroid.github.io/blogs/post/mac-%E5%B8%B8%E7%94%A8%E7%9A%84%E5%91%BD%E4%BB%A4/</link><pubDate>Fri, 03 May 2024 00:00:00 +0000</pubDate><guid>https://leoandroid.github.io/blogs/post/mac-%E5%B8%B8%E7%94%A8%E7%9A%84%E5%91%BD%E4%BB%A4/</guid><description>&lt;h2 id="1-mac系统设置任何来源安装第三方软件">1. Mac系统设置任何来源安装第三方软件
+&lt;/h2>&lt;pre>&lt;code>```shell
 sudo spctl --master-disable
 ```
 &lt;/code>&lt;/pre>
-&lt;h2 id="2-查询-ip">2. 查询 IP&lt;/h2>
-&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-shell" data-lang="shell">&lt;span class="line">&lt;span class="cl">&lt;span class="c1"># wifi ip&lt;/span>
+&lt;h2 id="2-查询-ip">2. 查询 IP
+&lt;/h2>&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-shell" data-lang="shell">&lt;span class="line">&lt;span class="cl">&lt;span class="c1"># wifi ip&lt;/span>
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">ipconfig getifaddr en0
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1"># ethernet ip&lt;/span>
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">ipconfig getifaddr en1
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div></description><content:encoded><![CDATA[<h2 id="1-mac系统设置任何来源安装第三方软件">1. Mac系统设置任何来源安装第三方软件</h2>
-<pre><code>```shell
-sudo spctl --master-disable
-```
-</code></pre>
-<h2 id="2-查询-ip">2. 查询 IP</h2>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="c1"># wifi ip</span>
-</span></span><span class="line"><span class="cl">ipconfig getifaddr en0
-</span></span><span class="line"><span class="cl"><span class="c1"># ethernet ip</span>
-</span></span><span class="line"><span class="cl">ipconfig getifaddr en1
-</span></span></code></pre></div>]]></content:encoded></item><item><title>Mac 应用</title><link>https://leoandroid.github.io/blogs/post/2024-05-03-mac-tools/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://leoandroid.github.io/blogs/post/2024-05-03-mac-tools/</guid><description>&lt;h2 id="toolbar-小应用">Toolbar 小应用&lt;/h2>
-&lt;h3 id="1--itraffic-流量监测工具">1. &lt;a href="https://github.com/foamzou/ITraffic-monitor-for-mac">Itraffic&lt;/a> 流量监测工具&lt;/h3>
-&lt;blockquote>
-&lt;p>Monitor for displaying process traffic on Mac Status bar
-The macOS version should &amp;gt;= 10.15, since the project use swiftUI&lt;/p>&lt;/blockquote>
-&lt;p>&lt;img loading="lazy" src="../../assets/images/20240503/itraffic.png" alt="Itraffic" />
-&lt;/p>
-&lt;h3 id="2-keyclucase-相当好用的快捷键提示工具">2. &lt;a href="https://github.com/Anze/KeyCluCask">KeyCluCase&lt;/a> 相当好用的快捷键提示工具&lt;/h3>
-&lt;blockquote>
-&lt;p>Simple and handy overview of applications shortcuts. Easy to use: just press ⌘ twice and hold to see the list.&lt;/p>&lt;/blockquote>
-&lt;p>&lt;img loading="lazy" src="../../assets/images/20240503/keyclucase.png" alt="keyclucase" />
-&lt;/p>
-&lt;h3 id="3-hidden-帮助隐藏-mac-tool-bar-上的图标">3. &lt;a href="https://github.com/dwarvesf/hidden">Hidden&lt;/a> 帮助隐藏 Mac Tool Bar 上的图标&lt;/h3>
-&lt;blockquote>
-&lt;p>Hidden Bar lets you hide menu bar items to give your Mac a cleaner look.&lt;/p></description><content:encoded><![CDATA[<h2 id="toolbar-小应用">Toolbar 小应用</h2>
-<h3 id="1--itraffic-流量监测工具">1.  <a href="https://github.com/foamzou/ITraffic-monitor-for-mac">Itraffic</a> 流量监测工具</h3>
-<blockquote>
-<p>Monitor for displaying process traffic on Mac Status bar
-The macOS version should &gt;= 10.15, since the project use swiftUI</p></blockquote>
-<p><img loading="lazy" src="../../assets/images/20240503/itraffic.png" alt="Itraffic"  />
-</p>
-<h3 id="2-keyclucase-相当好用的快捷键提示工具">2. <a href="https://github.com/Anze/KeyCluCask">KeyCluCase</a> 相当好用的快捷键提示工具</h3>
-<blockquote>
-<p>Simple and handy overview of applications shortcuts. Easy to use: just press ⌘ twice and hold to see the list.</p></blockquote>
-<p><img loading="lazy" src="../../assets/images/20240503/keyclucase.png" alt="keyclucase"  />
-</p>
-<h3 id="3-hidden-帮助隐藏-mac-tool-bar-上的图标">3. <a href="https://github.com/dwarvesf/hidden">Hidden</a> 帮助隐藏 Mac Tool Bar 上的图标</h3>
-<blockquote>
-<p>Hidden Bar lets you hide menu bar items to give your Mac a cleaner look.</p></blockquote>
-<p><img loading="lazy" src="../../assets/images/20240503/hidden.png" alt="Hidden"  />
-</p>
-<h3 id="4-shorttr-截屏工具">4. <a href="https://shottr.cc/">Shorttr</a> 截屏工具</h3>
-<blockquote>
-<p>Shottr is a tiny and fast mac screenshot tool with annotations, scrolling screenshots and cloud upload capabilities. Build with love and optimized for Apple silicon.
-有收费，当然不买也一样能用。</p></blockquote>
-]]></content:encoded></item><item><title>Mac 疑难杂症</title><link>https://leoandroid.github.io/blogs/post/2024-05-03-mac-issues/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://leoandroid.github.io/blogs/post/2024-05-03-mac-issues/</guid><description>&lt;h2 id="1-ruby-安装使用过程中遇到的问题">1. Ruby 安装使用过程中遇到的问题:&lt;/h2>
-&lt;ol>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div></description></item><item><title>Mac 疑难杂症</title><link>https://leoandroid.github.io/blogs/post/mac-%E7%96%91%E9%9A%BE%E6%9D%82%E7%97%87/</link><pubDate>Fri, 03 May 2024 00:00:00 +0000</pubDate><guid>https://leoandroid.github.io/blogs/post/mac-%E7%96%91%E9%9A%BE%E6%9D%82%E7%97%87/</guid><description>&lt;h2 id="1-ruby-安装使用过程中遇到的问题">1. Ruby 安装使用过程中遇到的问题:
+&lt;/h2>&lt;ol>
 &lt;li>Ruby/Gem 下载慢的问题:&lt;/li>
 &lt;/ol>
 &lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-shell" data-lang="shell">&lt;span class="line">&lt;span class="cl">&lt;span class="c1"># 添加镜像源并移除默认源&lt;/span>
@@ -71,22 +26,34 @@ The macOS version should &gt;= 10.15, since the project use swiftUI</p></blockqu
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nb">export&lt;/span> &lt;span class="nv">PATH&lt;/span>&lt;span class="o">=&lt;/span>/opt/homebrew/opt/ruby/bin:&lt;span class="nv">$PATH&lt;/span>
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl"> &lt;span class="nb">export&lt;/span> &lt;span class="nv">PATH&lt;/span>&lt;span class="o">=&lt;/span>&lt;span class="sb">`&lt;/span>gem environment gemdir&lt;span class="sb">`&lt;/span>/bin:&lt;span class="nv">$PATH&lt;/span>
 &lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="k">fi&lt;/span>
-&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div></description><content:encoded><![CDATA[<h2 id="1-ruby-安装使用过程中遇到的问题">1. Ruby 安装使用过程中遇到的问题:</h2>
-<ol>
-<li>Ruby/Gem 下载慢的问题:</li>
-</ol>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="c1"># 添加镜像源并移除默认源</span>
-</span></span><span class="line"><span class="cl">gem sources --add https://mirrors.tuna.tsinghua.edu.cn/rubygems/ --remove https://rubygems.org/
-</span></span><span class="line"><span class="cl"><span class="c1"># 列出已有源，应该只有镜像源一个</span>
-</span></span><span class="line"><span class="cl">gem sources -l
-</span></span><span class="line"><span class="cl"><span class="c1"># 使用以下命令替换 bundler 默认源</span>
-</span></span><span class="line"><span class="cl">bundle config mirror.https://rubygems.org https://mirrors.tuna.tsinghua.edu.cn/rubygems
-</span></span></code></pre></div><ol start="2">
-<li>Mac 自带的 <code>Ruby</code> 和通过 <code>HomeBrew</code> 下载的<code>Runby</code> 冲突问题。
-通过 <code>HomeBrew</code> 下载完最新的 <code>ruby</code> 后，在使用 <code>which ruby</code> 或 <code>where ruby</code> 或 <code>ruby -v</code> 返回的都是Mac自带的 <code>ruby</code> 而不是 <code>HomeBrew</code> 下载的。在 <code>~/.zshrc</code> 中添加下面的代码:</li>
-</ol>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl"><span class="k">if</span> <span class="o">[</span> -d <span class="s2">&#34;/opt/homebrew/opt/ruby/bin&#34;</span> <span class="o">]</span><span class="p">;</span> <span class="k">then</span>
-</span></span><span class="line"><span class="cl"> <span class="nb">export</span> <span class="nv">PATH</span><span class="o">=</span>/opt/homebrew/opt/ruby/bin:<span class="nv">$PATH</span>
-</span></span><span class="line"><span class="cl"> <span class="nb">export</span> <span class="nv">PATH</span><span class="o">=</span><span class="sb">`</span>gem environment gemdir<span class="sb">`</span>/bin:<span class="nv">$PATH</span>
-</span></span><span class="line"><span class="cl"><span class="k">fi</span> 
-</span></span></code></pre></div>]]></content:encoded></item></channel></rss>
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div></description></item><item><title>Mac 应用</title><link>https://leoandroid.github.io/blogs/post/mac-%E5%BA%94%E7%94%A8/</link><pubDate>Fri, 03 May 2024 00:00:00 +0000</pubDate><guid>https://leoandroid.github.io/blogs/post/mac-%E5%BA%94%E7%94%A8/</guid><description>&lt;h2 id="toolbar-小应用">Toolbar 小应用
+&lt;/h2>&lt;h3 id="1--itraffic-流量监测工具">1. &lt;a class="link" href="https://github.com/foamzou/ITraffic-monitor-for-mac" target="_blank" rel="noopener"
+>Itraffic&lt;/a> 流量监测工具
+&lt;/h3>&lt;blockquote>
+&lt;p>Monitor for displaying process traffic on Mac Status bar
+The macOS version should &amp;gt;= 10.15, since the project use swiftUI&lt;/p>&lt;/blockquote>
+&lt;p>&lt;img src="https://leoandroid.github.io/blogs/assets/images/20240503/itraffic.png"
+loading="lazy"
+alt="Itraffic"
+>&lt;/p>
+&lt;h3 id="2-keyclucase-相当好用的快捷键提示工具">2. &lt;a class="link" href="https://github.com/Anze/KeyCluCask" target="_blank" rel="noopener"
+>KeyCluCase&lt;/a> 相当好用的快捷键提示工具
+&lt;/h3>&lt;blockquote>
+&lt;p>Simple and handy overview of applications shortcuts. Easy to use: just press ⌘ twice and hold to see the list.&lt;/p>&lt;/blockquote>
+&lt;p>&lt;img src="https://leoandroid.github.io/blogs/assets/images/20240503/keyclucase.png"
+loading="lazy"
+alt="keyclucase"
+>&lt;/p>
+&lt;h3 id="3-hidden-帮助隐藏-mac-tool-bar-上的图标">3. &lt;a class="link" href="https://github.com/dwarvesf/hidden" target="_blank" rel="noopener"
+>Hidden&lt;/a> 帮助隐藏 Mac Tool Bar 上的图标
+&lt;/h3>&lt;blockquote>
+&lt;p>Hidden Bar lets you hide menu bar items to give your Mac a cleaner look.&lt;/p>&lt;/blockquote>
+&lt;p>&lt;img src="https://leoandroid.github.io/blogs/assets/images/20240503/hidden.png"
+loading="lazy"
+alt="Hidden"
+>&lt;/p>
+&lt;h3 id="4-shorttr-截屏工具">4. &lt;a class="link" href="https://shottr.cc/" target="_blank" rel="noopener"
+>Shorttr&lt;/a> 截屏工具
+&lt;/h3>&lt;blockquote>
+&lt;p>Shottr is a tiny and fast mac screenshot tool with annotations, scrolling screenshots and cloud upload capabilities. Build with love and optimized for Apple silicon.
+有收费，当然不买也一样能用。&lt;/p>&lt;/blockquote></description></item></channel></rss>

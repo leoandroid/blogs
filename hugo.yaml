@@ -1,0 +1,127 @@
+baseurl: https://leoandroid.github.io/blogs/
+languageCode: zh-cn
+theme: Stack
+title: Leo Blogs
+copyright: Leo
+
+# 中文内容，正确统计字数与摘要
+hasCJKLanguage: true
+
+DefaultContentLanguage: zh-cn
+
+pagination:
+  pagerSize: 10
+
+permalinks:
+  post: /post/:slug/
+  page: /:slug/
+
+params:
+  mainSections:
+    - post
+  featuredImageField: image
+  rssFullContent: true
+  favicon:
+
+  footer:
+    since: 2023
+    customText:
+
+  dateFormat:
+    published: 2006-01-02
+    lastUpdated: 2006-01-02 15:04 MST
+
+  sidebar:
+    compact: false
+    emoji: 📝
+    subtitle: Android / AOSP / Git / 工具链笔记
+    avatar:
+      enabled: false
+      local: true
+      src: img/avatar.png
+
+  article:
+    headingAnchor: false
+    math: false
+    toc: true
+    readingTime: true
+    license:
+      enabled: false
+      default: Licensed under CC BY-NC-SA 4.0
+
+  comments:
+    enabled: false
+    provider: giscus
+
+  widgets:
+    homepage:
+      - type: search
+      - type: archives
+        params:
+          limit: 5
+      - type: categories
+        params:
+          limit: 10
+      - type: tag-cloud
+        params:
+          limit: 10
+    page:
+      - type: toc
+
+  opengraph:
+    twitter:
+      site:
+      card: summary_large_image
+
+  defaultImage:
+    opengraph:
+      enabled: false
+      local: false
+      src:
+
+  colorScheme:
+    toggle: true
+    default: auto
+
+  imageProcessing:
+    cover:
+      enabled: true
+    content:
+      enabled: true
+
+menu:
+  main: []
+  social:
+    - identifier: github
+      name: GitHub
+      url: https://github.com/leoandroid
+      params:
+        icon: brand-github
+
+related:
+  includeNewer: true
+  threshold: 60
+  toLower: false
+  indices:
+    - name: tags
+      weight: 100
+    - name: categories
+      weight: 200
+
+markup:
+  goldmark:
+    renderer:
+      # 旧文章里内嵌原生 HTML，允许渲染
+      unsafe: true
+  tableOfContents:
+    endLevel: 4
+    ordered: true
+    startLevel: 2
+  highlight:
+    noClasses: false
+    codeFences: true
+    guessSyntax: true
+    lineNoStart: 1
+    lineNos: false
+    lineNumbersInTable: true
+    tabWidth: 4
