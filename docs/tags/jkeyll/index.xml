@@ -1,20 +1,115 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>Jkeyll on Leo Blogs</title>
-    <link>http://localhost:53565/leoandroid/leo.github.io/tags/jkeyll/</link>
-    <description>Recent Posts in Jkeyll on Leo Blogs</description>
-    <generator>Hugo 0.148.1</generator>
-    <language>en-us</language>
-    <lastBuildDate>Sun, 28 Dec 2025 00:24:54 +0800</lastBuildDate>
-    <atom:link href="http://localhost:53565/leoandroid/leo.github.io/tags/jkeyll/index.xml" rel="self" type="application/rss+xml" />
-    <item>
-      <title>TeXt 文档</title>
-      <link>http://localhost:53565/leoandroid/leo.github.io/post/2024-05-03-text-document/</link>
-      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:53565/leoandroid/leo.github.io/post/2024-05-03-text-document/</guid>
-      <description></description>
-      
-    </item>
-  </channel>
-</rss>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Jkeyll on Leo Blogs</title><link>https://leoandroid.github.io/blogs/tags/jkeyll/</link><description>Recent content in Jkeyll on Leo Blogs</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><atom:link href="https://leoandroid.github.io/blogs/tags/jkeyll/index.xml" rel="self" type="application/rss+xml"/><item><title>TeXt 文档</title><link>https://leoandroid.github.io/blogs/post/2024-05-03-text-document/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://leoandroid.github.io/blogs/post/2024-05-03-text-document/</guid><description>&lt;p>&lt;img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/TeXt-home.jpg" alt="TeXt Theme" />
+&lt;/p>
+&lt;p>&lt;a href="https://kitian616.github.io/jekyll-TeXt-theme/docs/zh/layouts">TeXt&lt;/a> is a super customizable Jekyll theme for personal site, team site, blog, project, documentation, etc. Similar to iOS 11 style, it has large and prominent titles, round buttons and cards.&lt;/p>
+&lt;h2 id="skins">Skins&lt;/h2>
+&lt;p>TeXt has 6 built-in skins, you can also set up your own skin.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>&lt;code>default&lt;/code>&lt;/th>
+&lt;th>&lt;code>dark&lt;/code>&lt;/th>
+&lt;th>&lt;code>forest&lt;/code>&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_default.jpg" alt="Default" />
+&lt;/td>
+&lt;td>&lt;img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_dark.jpg" alt="Dark" />
+&lt;/td>
+&lt;td>&lt;img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_forest.jpg" alt="Forest" />
+&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>&lt;code>ocean&lt;/code>&lt;/th>
+&lt;th>&lt;code>chocolate&lt;/code>&lt;/th>
+&lt;th>&lt;code>orange&lt;/code>&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_ocean.jpg" alt="Ocean" />
+&lt;/td>
+&lt;td>&lt;img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_chocolate.jpg" alt="Chocolate" />
+&lt;/td>
+&lt;td>&lt;img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_orange.jpg" alt="Orange" />
+&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h3 id="highlight-theme">Highlight Theme&lt;/h3>
+&lt;p>TeXt use &lt;a href="https://github.com/chriskempson/tomorrow-theme">Tomorrow&lt;/a> as the highlight theme.&lt;/p></description><content:encoded><![CDATA[<p><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/TeXt-home.jpg" alt="TeXt Theme"  />
+</p>
+<p><a href="https://kitian616.github.io/jekyll-TeXt-theme/docs/zh/layouts">TeXt</a> is a super customizable Jekyll theme for personal site, team site, blog, project, documentation, etc. Similar to iOS 11 style, it has large and prominent titles, round buttons and cards.</p>
+<h2 id="skins">Skins</h2>
+<p>TeXt has 6 built-in skins, you can also set up your own skin.</p>
+<table>
+  <thead>
+      <tr>
+          <th><code>default</code></th>
+          <th><code>dark</code></th>
+          <th><code>forest</code></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_default.jpg" alt="Default"  />
+</td>
+          <td><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_dark.jpg" alt="Dark"  />
+</td>
+          <td><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_forest.jpg" alt="Forest"  />
+</td>
+      </tr>
+  </tbody>
+</table>
+<table>
+  <thead>
+      <tr>
+          <th><code>ocean</code></th>
+          <th><code>chocolate</code></th>
+          <th><code>orange</code></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_ocean.jpg" alt="Ocean"  />
+</td>
+          <td><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_chocolate.jpg" alt="Chocolate"  />
+</td>
+          <td><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/skins_orange.jpg" alt="Orange"  />
+</td>
+      </tr>
+  </tbody>
+</table>
+<h3 id="highlight-theme">Highlight Theme</h3>
+<p>TeXt use <a href="https://github.com/chriskempson/tomorrow-theme">Tomorrow</a> as the highlight theme.</p>
+<table>
+  <thead>
+      <tr>
+          <th><code>tomorrow</code></th>
+          <th><code>tomorrow-night</code></th>
+          <th><code>tomorrow-night-eighties</code></th>
+          <th><code>tomorrow-night-blue</code></th>
+          <th><code>tomorrow-night-bright</code></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/highlight_tomorrow.png" alt="Tomorrow"  />
+</td>
+          <td><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/highlight_tomorrow-night.png" alt="Tomorrow Night"  />
+</td>
+          <td><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/highlight_tomorrow-night-eighties.png" alt="Tomorrow Night Eighties"  />
+</td>
+          <td><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/highlight_tomorrow-night-blue.png" alt="Tomorrow Night Blue"  />
+</td>
+          <td><img loading="lazy" src="https://raw.githubusercontent.com/kitian616/jekyll-TeXt-theme/master/screenshots/highlight_tomorrow-night-bright.png" alt="Tomorrow Night Bright"  />
+</td>
+      </tr>
+  </tbody>
+</table>
+]]></content:encoded></item></channel></rss>
