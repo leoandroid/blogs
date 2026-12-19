@@ -1,43 +1,119 @@
-# 基于  hugo 生产 github page
+# Leo Blogs
 
-1. Hugo 是用 Go 实现的博客工具，采用 Markdown 进行文章编辑，自动生成静态站点文件，支持丰富的主题配置，也可以通过
-js 嵌入像是评论系统等插件，高度定制化。
-2. 当前主题使用[hugo-brewm](https://github.com/foxihd/hugo-brewm)
+基于 [Hugo](https://gohugo.io/) 的个人技术博客，源码用 Markdown 编写，推送 `main` 分支后由 GitHub Actions 自动构建并发布到 GitHub Pages。
 
-## 文档
+- 主题：[hugo-PaperMod](https://github.com/adityatelange/hugo-PaperMod)（已内置在 `themes/PaperMod`，非 submodule）
+- 站点配置：`config.toml`
+- 文章目录：`content/post/`
+- 本地构建产物：`docs/`（`publishDir`）
+- 发布工作流：`.github/workflows/hugo.yml`
 
-- [Hugo + Github Pages 搭建个人博客](https://jianzhnie.github.io/post/hugo_site/)
-- [Hugo](https://gohugo.io/)
-- [Themes](https://themes.gohugo.io/)
+## 目录结构
 
-## Deepseek 生成文档
+```
+blogs/
+├── archetypes/            # hugo new 生成文章时的模板
+├── content/
+│   ├── post/              # 博客文章（Markdown）
+│   └── archives/          # 归档页
+├── docs/                  # 本地 hugo 构建产物（CI 也会重新构建）
+├── themes/PaperMod/       # 内置主题
+├── config.toml            # 站点配置（标题、菜单、参数、社交链接等）
+└── .github/workflows/    # GitHub Actions 发布流程
+```
+
+## 环境准备
+
+本地需要安装 Hugo **extended** 版本（当前 CI 用 `0.148.2`，本地建议同版本）：
 
 ```bash
-# 1. 创建 Hugo 项目
-hugo new site my-hugo-site
-cd my-hugo-site
+# macOS
+brew install hugo
 
-# 2. 添加主题（以 ananke 为例）
-git init
-git submodule add https://github.com/theNewDynamic/gohugo-theme-ananke.git themes/ananke
-echo "theme = 'ananke'" >> config.toml
-
-# 3. 创建测试文章
-hugo new post/first-post.md
-
-# 4. 修改 config.toml 关键配置
-echo 'baseURL = "https://<你的用户名>.github.io/<仓库名>/"' >> config.toml
-echo 'publishDir = "docs"' >> config.toml  # 指定输出目录
-
-# 5. 生成静态文件
-hugo
-
-# 6. 推送到 GitHub
-git add .
-git commit -m "Initial commit"
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-git push -u origin main
-
-# 7. 启用 GitHub Pages
-# 仓库 Settings → Pages → Branch: main → Folder: /docs
+# 确认版本
+hugo version
 ```
+
+## 本地预览
+
+在仓库根目录启动开发服务器，改动实时刷新：
+
+```bash
+hugo server -D
+```
+
+默认访问 http://localhost:1313/ ，`-D` 表示同时渲染草稿（`draft = true`）文章。
+
+## 新增一篇文章
+
+### 方式一：命令行生成（推荐）
+
+```bash
+hugo new post/2026-12-20-my-new-post.md
+```
+
+生成的文件带默认 front matter：
+
+```toml
++++
+date = '{{ .Date }}'
+draft = true
+title = '{{ replace .File.ContentBaseName "-" " " | title }}'
++++
+```
+
+### 方式二：直接新建文件
+
+在 `content/post/` 下新建 `.md` 文件，文件名建议带日期前缀，如 `2026-12-20-git-tips.md`。front matter 最少写：
+
+```toml
+---
+title: "文章标题"
+date: 2026-12-20
+tags:
+  - Git
+---
+```
+
+### 发布前检查
+
+- 草稿文章默认不发布。确认要上线时，把 front matter 里的 `draft = true` 删掉或改为 `false`。
+- 正文用标准 Markdown；旧文章里内嵌的原生 HTML 已通过 `config.toml` 的 `markup.goldmark.renderer.unsafe = true` 允许渲染。
+
+## 更新与发布
+
+1. 写完文章，本地预览确认无误：
+
+   ```bash
+   hugo server -D
+   ```
+
+2. 提交并推送到 `main` 分支：
+
+   ```bash
+   git add -A
+   git commit -m "post: 新增 xxx 文章"
+   git push origin main
+   ```
+
+3. 推送后 GitHub Actions 自动执行 `.github/workflows/hugo.yml`：
+   - 检出代码 → 安装 Hugo 0.148.2 → `hugo --gc --minify` 构建 → 上传 Pages 产物；
+   - 构建成功后自动部署到 GitHub Pages。
+   - 也可以在仓库 Actions 页面手动触发 `Build and deploy`（`workflow_dispatch`）。
+
+4. 在 Actions 页面确认构建为绿色；发布完成后访问站点（地址见仓库 Settings → Pages，或 `config.toml` 的 `baseURL`）。
+
+## 常用配置（config.toml）
+
+- `baseURL`：站点访问地址，仓库名变化时要同步修改。
+- `[params.homeInfoParams]`：首页标题和简介。
+- `[[params.socialIcons]]`：社交图标链接。
+- `[menu]`：顶部导航菜单（归档 / 标签 / 分类）。
+- `ShowToc`、`ShowCodeCopyButtons`、`enableSearch` 等：文章页开关。
+
+## 相关文档
+
+- [Hugo 官方文档](https://gohugo.io/)
+- [PaperMod 主题说明](https://github.com/adityatelange/hugo-PaperMod)
+- [Hugo + GitHub Pages 搭建个人博客](https://jianzhnie.github.io/post/hugo_site/)
+- [Hugo 主题列表](https://themes.gohugo.io/)
