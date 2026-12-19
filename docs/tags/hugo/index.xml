@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Hugo on Leo Blogs</title><link>https://leoandroid.github.io/blogs/tags/hugo/</link><description>Recent content in Hugo on Leo Blogs</description><generator>Hugo -- gohugo.io</generator><language>zh-cn</language><copyright>Leo</copyright><lastBuildDate>Sun, 20 Dec 2026 01:30:00 +0800</lastBuildDate><atom:link href="https://leoandroid.github.io/blogs/tags/hugo/index.xml" rel="self" type="application/rss+xml"/><item><title>Hugo 博客本地搭建与发布备忘</title><link>https://leoandroid.github.io/blogs/post/hugo-%E5%8D%9A%E5%AE%A2%E6%9C%AC%E5%9C%B0%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%8F%91%E5%B8%83%E5%A4%87%E5%BF%98/</link><pubDate>Sun, 20 Dec 2026 01:30:00 +0800</pubDate><guid>https://leoandroid.github.io/blogs/post/hugo-%E5%8D%9A%E5%AE%A2%E6%9C%AC%E5%9C%B0%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%8F%91%E5%B8%83%E5%A4%87%E5%BF%98/</guid><description>&lt;blockquote>
+&lt;p>基于本仓库实际配置整理的备忘：Hugo 静态站点 + Stack 主题 + GitHub Actions 自动发布到 GitHub Pages。内容以本机当前环境为准，命令、路径、版本都对应仓库现状。&lt;/p>&lt;/blockquote>
+&lt;h2 id="一技术栈概览">一、技术栈概览
+&lt;/h2>&lt;ul>
+&lt;li>&lt;strong>站点生成器&lt;/strong>：&lt;a class="link" href="https://gohugo.io/" target="_blank" rel="noopener"
+>Hugo&lt;/a>（Go 编写的静态站点生成器），需要 &lt;strong>extended&lt;/strong> 版本（编译 SCSS 用）。&lt;/li>
+&lt;li>&lt;strong>主题&lt;/strong>：&lt;a class="link" href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener"
+>Stack&lt;/a>，内置在 &lt;code>themes/Stack&lt;/code>，非 Git submodule。&lt;/li>
+&lt;li>&lt;strong>源码格式&lt;/strong>：文章用 Markdown，放在 &lt;code>content/post/&lt;/code>。&lt;/li>
+&lt;li>&lt;strong>托管&lt;/strong>：GitHub Pages，由 GitHub Actions 在推送 &lt;code>main&lt;/code> 后自动构建并部署。&lt;/li>
+&lt;li>&lt;strong>在线地址&lt;/strong>：&lt;a class="link" href="https://leoandroid.github.io/blogs/" target="_blank" rel="noopener"
+>https://leoandroid.github.io/blogs/&lt;/a>&lt;/li>
+&lt;/ul>
+&lt;h2 id="二环境准备">二、环境准备
+&lt;/h2>&lt;p>本地安装 Hugo extended（当前 CI 用 &lt;code>0.148.2&lt;/code>，本地建议同版本）：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">&lt;span class="c1"># macOS&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">brew install hugo
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="c1"># 确认版本（需要带 extended）&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">hugo version
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>版本基线：&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>环境&lt;/th>
+&lt;th>Hugo 版本&lt;/th>
+&lt;th>说明&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>本地&lt;/td>
+&lt;td>0.148.1 + extended&lt;/td>
+&lt;td>用于预览、构建&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>CI（Actions）&lt;/td>
+&lt;td>0.148.2 + extended&lt;/td>
+&lt;td>发布时实际构建版本&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Stack 主题&lt;/td>
+&lt;td>v3.34.0&lt;/td>
+&lt;td>最低要求 Hugo 0.123.0，兼容当前 0.148&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;blockquote>
+&lt;p>注意：Stack v4.x / master 要求 Hugo ≥ 0.157，与当前 CI 的 0.148 不兼容，不要随意升级到 v4.x；如要升级需先把 CI 的 &lt;code>HUGO_VERSION&lt;/code> 提到 0.157+。&lt;/p>&lt;/blockquote>
+&lt;h2 id="三目录结构">三、目录结构
+&lt;/h2>&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">&lt;span class="line">&lt;span class="cl">blogs/
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">├── archetypes/ # hugo new 生成文章时的模板
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">├── assets/ # 站点级静态资源（图标、图片、jsconfig.json）
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">├── content/
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">│ ├── post/ # 博客文章（Markdown）
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">│ ├── archives/ # 归档页（layout: archives）
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">│ └── page/ # 独立页面（搜索页等）
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">├── static/ # 原样拷贝到产物的资源（favicon、正文配图）
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">├── docs/ # 本地/CI 构建产物（publishDir）
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">├── themes/Stack/ # 内置主题
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">├── hugo.yaml # 站点配置（标题、菜单、参数、社交链接等）
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">├── resources/ # Hugo 构建缓存（已 gitignore，不入库）
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">└── .github/workflows/ # GitHub Actions 发布流程
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h2 id="四站点配置hugoyaml">四、站点配置（hugo.yaml）
+&lt;/h2>&lt;p>配置文件是 &lt;code>hugo.yaml&lt;/code>（Hugo 默认会自动识别）。常用关键项：&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>配置项&lt;/th>
+&lt;th>作用&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>baseurl&lt;/code>&lt;/td>
+&lt;td>站点访问地址，仓库名或用户名变化时要同步修改&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>theme&lt;/code>&lt;/td>
+&lt;td>主题名，对应 &lt;code>themes/Stack&lt;/code> 目录&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>title&lt;/code> / &lt;code>copyright&lt;/code>&lt;/td>
+&lt;td>站点标题与版权&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>hasCJKLanguage&lt;/code>&lt;/td>
+&lt;td>中文内容，正确统计字数与摘要&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>DefaultContentLanguage&lt;/code>&lt;/td>
+&lt;td>默认语言 &lt;code>zh-cn&lt;/code>&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>permalinks&lt;/code>&lt;/td>
+&lt;td>文章与独立页面的 URL 规则&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>params.mainSections&lt;/code>&lt;/td>
+&lt;td>首页列表读取的内容目录（&lt;code>post&lt;/code>）&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>params.sidebar&lt;/code>&lt;/td>
+&lt;td>侧边栏 emoji、副标题、头像&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>params.article&lt;/code>&lt;/td>
+&lt;td>目录、阅读时长、数学公式、标题锚点、许可协议开关&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>params.widgets&lt;/code>&lt;/td>
+&lt;td>首页 / 文章页侧边栏组件&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>params.comments&lt;/code>&lt;/td>
+&lt;td>评论开关与服务商（当前关闭）&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>params.colorScheme&lt;/code>&lt;/td>
+&lt;td>明暗模式：auto / light / dark，及是否允许切换&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>menu.social&lt;/code>&lt;/td>
+&lt;td>社交图标链接（GitHub）&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>markup.goldmark.renderer.unsafe&lt;/code>&lt;/td>
+&lt;td>允许正文内嵌原生 HTML 渲染&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>markup.highlight&lt;/code>&lt;/td>
+&lt;td>代码块高亮、行号、缩进等设置&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>URL 规则：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-yaml" data-lang="yaml">&lt;span class="line">&lt;span class="cl">&lt;span class="nt">permalinks&lt;/span>&lt;span class="p">:&lt;/span>&lt;span class="w">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="w"> &lt;/span>&lt;span class="nt">post&lt;/span>&lt;span class="p">:&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="l">/post/:slug/&lt;/span>&lt;span class="w">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="w"> &lt;/span>&lt;span class="nt">page&lt;/span>&lt;span class="p">:&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="l">/:slug/&lt;/span>&lt;span class="w">
+&lt;/span>&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h2 id="五本地预览">五、本地预览
+&lt;/h2>&lt;blockquote>
+&lt;p>必须在&lt;strong>仓库根目录&lt;/strong>（含 &lt;code>hugo.yaml&lt;/code>）下运行；在子目录启动会报 &lt;code>Unable to locate config file or config directory&lt;/code>。&lt;/p>&lt;/blockquote>
+&lt;p>启动开发服务器，改动实时刷新：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">hugo server -D
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>&lt;code>-D&lt;/code> 表示同时渲染草稿（&lt;code>draft = true&lt;/code>）文章。&lt;/p>
+&lt;p>由于 &lt;code>baseurl&lt;/code> 带 &lt;code>/blogs/&lt;/code> 子路径（线上 Pages 地址需要），本地站点同样挂在该子路径下：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-fallback" data-lang="fallback">&lt;span class="line">&lt;span class="cl">http://localhost:1313/blogs/
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>若想在本地用根路径访问，启动时临时覆盖 baseURL（不改配置文件，线上仍走 &lt;code>/blogs/&lt;/code>）：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">hugo server -D -b http://localhost:1313/
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>然后打开 http://localhost:1313/ 即可。&lt;/p>
+&lt;p>本地完整构建（产物输出到 &lt;code>docs/&lt;/code>）：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">hugo --gc --minify -d docs
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;ul>
+&lt;li>&lt;code>--gc&lt;/code>：清理未被引用的缓存文件。&lt;/li>
+&lt;li>&lt;code>--minify&lt;/code>：压缩 HTML / CSS / JS。&lt;/li>
+&lt;li>&lt;code>-d docs&lt;/code>：指定产物目录。&lt;/li>
+&lt;/ul>
+&lt;h2 id="六新增一篇文章">六、新增一篇文章
+&lt;/h2>&lt;h3 id="方式一命令行生成推荐">方式一：命令行生成（推荐）
+&lt;/h3>&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">hugo new post/2026-12-20-my-new-post.md
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;p>生成的文件带默认 front matter（YAML 格式，文件开头与结尾用 &lt;code>---&lt;/code> 包裹）：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-yaml" data-lang="yaml">&lt;span class="line">&lt;span class="cl">&lt;span class="nt">date&lt;/span>&lt;span class="p">:&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="s1">&amp;#39;{{ .Date }}&amp;#39;&lt;/span>&lt;span class="w">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="w">&lt;/span>&lt;span class="nt">draft&lt;/span>&lt;span class="p">:&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="kc">true&lt;/span>&lt;span class="w">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="w">&lt;/span>&lt;span class="nt">title&lt;/span>&lt;span class="p">:&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="s1">&amp;#39;{{ replace .File.ContentBaseName &amp;#34;-&amp;#34; &amp;#34; &amp;#34; | title }}&amp;#39;&lt;/span>&lt;span class="w">
+&lt;/span>&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h3 id="方式二直接新建文件">方式二：直接新建文件
+&lt;/h3>&lt;p>在 &lt;code>content/post/&lt;/code> 下新建 &lt;code>.md&lt;/code> 文件，文件名建议带日期前缀，如 &lt;code>2026-12-20-git-tips.md&lt;/code>。front matter 最少写：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-yaml" data-lang="yaml">&lt;span class="line">&lt;span class="cl">&lt;span class="nt">title&lt;/span>&lt;span class="p">:&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="s2">&amp;#34;文章标题&amp;#34;&lt;/span>&lt;span class="w">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="w">&lt;/span>&lt;span class="nt">date&lt;/span>&lt;span class="p">:&lt;/span>&lt;span class="w"> &lt;/span>&lt;span class="ld">2026-12-20&lt;/span>&lt;span class="w">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="w">&lt;/span>&lt;span class="nt">tags&lt;/span>&lt;span class="p">:&lt;/span>&lt;span class="w">
+&lt;/span>&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">&lt;span class="w"> &lt;/span>- &lt;span class="l">Git&lt;/span>&lt;span class="w">
+&lt;/span>&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h3 id="front-matter-字段说明">Front Matter 字段说明
+&lt;/h3>&lt;p>文章开头 &lt;code>---&lt;/code> 之间的元信息分两类：&lt;strong>Hugo 内置字段&lt;/strong>通用，换主题不用改；&lt;strong>主题私有参数&lt;/strong>只对当前主题生效。&lt;/p>
+&lt;h4 id="hugo-内置字段通用">Hugo 内置字段（通用）
+&lt;/h4>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>字段&lt;/th>
+&lt;th>作用&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>title&lt;/code>&lt;/td>
+&lt;td>文章标题&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>date&lt;/code>&lt;/td>
+&lt;td>发布日期（&lt;code>YYYY-MM-DD&lt;/code> 或带时区）&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>draft&lt;/code>&lt;/td>
+&lt;td>&lt;code>true&lt;/code> 为草稿，默认不发布&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>tags&lt;/code>&lt;/td>
+&lt;td>标签列表&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>categories&lt;/code>&lt;/td>
+&lt;td>分类列表&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>description&lt;/code>&lt;/td>
+&lt;td>摘要描述（SEO / 列表页）&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>weight&lt;/code>&lt;/td>
+&lt;td>列表排序权重，越小越靠前&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>slug&lt;/code>&lt;/td>
+&lt;td>自定义 URL 末尾&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>aliases&lt;/code>&lt;/td>
+&lt;td>旧地址跳转别名&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>summary&lt;/code>&lt;/td>
+&lt;td>手动指定列表摘要（不填则自动截取正文）&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>images&lt;/code>&lt;/td>
+&lt;td>封面图路径列表&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>layout&lt;/code>&lt;/td>
+&lt;td>指定覆盖主题布局模板&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>publishDate&lt;/code> / &lt;code>lastmod&lt;/code>&lt;/td>
+&lt;td>发布时间 / 最后修改时间&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h4 id="stack-私有参数文章级可覆盖站点默认">Stack 私有参数（文章级可覆盖站点默认）
+&lt;/h4>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>参数&lt;/th>
+&lt;th>作用&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>&lt;code>article.toc&lt;/code>&lt;/td>
+&lt;td>是否显示目录&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>article.readingTime&lt;/code>&lt;/td>
+&lt;td>显示阅读时长&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>article.math&lt;/code>&lt;/td>
+&lt;td>是否启用 KaTeX 数学公式&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>article.headingAnchor&lt;/code>&lt;/td>
+&lt;td>标题锚点链接&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>article.license.enabled&lt;/code>&lt;/td>
+&lt;td>是否显示文章许可协议&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;code>comments.enabled&lt;/code> / &lt;code>comments.provider&lt;/code>&lt;/td>
+&lt;td>评论开关与服务商&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;blockquote>
+&lt;p>旧主题/旧平台残留的私有约定（如旧订阅开关、GitLab 的 &lt;code>[[_TOC_]]&lt;/code>）在新主题下无效，应清理；不认识的主题字段会被忽略、不报错但不生效。&lt;/p>&lt;/blockquote>
+&lt;h2 id="七发布流程">七、发布流程
+&lt;/h2>&lt;ol>
+&lt;li>
+&lt;p>写完文章，本地预览确认无误：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">hugo server -D
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;/li>
+&lt;li>
+&lt;p>确认要上线的文章已去掉 &lt;code>draft = true&lt;/code>（或改为 &lt;code>false&lt;/code>）。&lt;/p>
+&lt;/li>
+&lt;li>
+&lt;p>提交并推送到 &lt;code>main&lt;/code>：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">git add -A
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">git commit -m &lt;span class="s2">&amp;#34;post: 新增 xxx 文章&amp;#34;&lt;/span>
+&lt;/span>&lt;/span>&lt;span class="line">&lt;span class="cl">git push origin main
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;/li>
+&lt;li>
+&lt;p>推送后 GitHub Actions 自动执行 &lt;code>.github/workflows/hugo.yml&lt;/code>：&lt;/p>
+&lt;ul>
+&lt;li>检出代码 → 安装 Go / Node / Dart Sass / Hugo 0.148.2 → &lt;code>hugo --gc --minify&lt;/code> 构建 → 上传 Pages 产物；&lt;/li>
+&lt;li>构建成功后自动部署到 GitHub Pages；&lt;/li>
+&lt;li>也可以在仓库 Actions 页面手动触发 &lt;code>Build and deploy&lt;/code>（&lt;code>workflow_dispatch&lt;/code>）。&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;li>
+&lt;p>在 Actions 页面确认构建为绿色，发布完成后访问站点。&lt;/p>
+&lt;/li>
+&lt;/ol>
+&lt;h2 id="八常用排查">八、常用排查
+&lt;/h2>&lt;h3 id="unable-to-locate-config-file">&lt;code>Unable to locate config file&lt;/code>
+&lt;/h3>&lt;p>不在仓库根目录运行了。&lt;code>cd&lt;/code> 到含 &lt;code>hugo.yaml&lt;/code> 的根目录再执行命令。&lt;/p>
+&lt;h3 id="本地访问根路径-404">本地访问根路径 404
+&lt;/h3>&lt;p>&lt;code>baseURL&lt;/code> 带 &lt;code>/blogs/&lt;/code> 子路径，本地默认访问 &lt;code>http://localhost:1313/blogs/&lt;/code>；想根路径访问用：&lt;/p>
+&lt;div class="highlight">&lt;pre tabindex="0" class="chroma">&lt;code class="language-bash" data-lang="bash">&lt;span class="line">&lt;span class="cl">hugo server -D -b http://localhost:1313/
+&lt;/span>&lt;/span>&lt;/code>&lt;/pre>&lt;/div>&lt;h3 id="草稿文章不显示">草稿文章不显示
+&lt;/h3>&lt;p>检查 front matter 是否还是 &lt;code>draft = true&lt;/code>；预览时加 &lt;code>-D&lt;/code> 才能看到草稿，正式发布前要删除该标记。&lt;/p>
+&lt;h3 id="ci-构建失败">CI 构建失败
+&lt;/h3>&lt;ul>
+&lt;li>先看 Actions 里 &lt;code>Build the site&lt;/code> 步骤的报错日志；&lt;/li>
+&lt;li>主题是内置目录，无需递归拉 submodule；&lt;/li>
+&lt;li>SCSS / TS 由 Hugo extended 内置工具链编译，不依赖 &lt;code>npm install&lt;/code>；&lt;/li>
+&lt;li>Node 20 deprecated 只是警告，不阻断构建。&lt;/li>
+&lt;/ul>
+&lt;h2 id="九相关链接">九、相关链接
+&lt;/h2>&lt;ul>
+&lt;li>&lt;a class="link" href="https://gohugo.io/" target="_blank" rel="noopener"
+>Hugo 官方文档&lt;/a>&lt;/li>
+&lt;li>&lt;a class="link" href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener"
+>Stack 主题&lt;/a> ｜ &lt;a class="link" href="https://demo.stack.jimmycai.com" target="_blank" rel="noopener"
+>演示站点&lt;/a>&lt;/li>
+&lt;li>&lt;a class="link" href="https://themes.gohugo.io/" target="_blank" rel="noopener"
+>Hugo 主题列表&lt;/a>&lt;/li>
+&lt;/ul></description></item></channel></rss>
